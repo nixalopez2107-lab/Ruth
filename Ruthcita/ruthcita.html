@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi Ruthcita 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --fondo: #F6F1FF;
+  --lila: #EADCF8;
+  --morado: #C7A4E0;
+  --texto: #5A3D7A;
+  --rosa: #F3C1E8;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  font-family: 'Poppins', sans-serif;
+  color: var(--texto);
+  overflow-x: hidden;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  animation: flotar linear infinite;
+}
+
+@keyframes flotar {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-10vh); }
+}
+
+header {
+  text-align: center;
+  padding: 4rem 1rem 2rem;
+}
+
+header h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  color: var(--morado);
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 1rem;
+}
+
+.section {
+  background: white;
+  border-radius: 25px;
+  padding: 1.8rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.section h2 {
+  color: var(--morado);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 40px;
+  width: 200px;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+  transform: rotate(var(--rot));
+  transition: 0.3s;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.polaroid p {
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  margin-top: 8px;
+  color: #666;
+}
+
+.polaroid:hover {
+  transform: scale(1.05) rotate(0deg);
+  box-shadow: 0 0 30px var(--rosa);
+}
+
+.music {
+  text-align: center;
+}
+
+iframe {
+  width: 100%;
+  max-width: 500px;
+  height: 152px;
+  border-radius: 15px;
+  border: none;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--morado);
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<header>
+  <h1>Para mi Ruthcita 💜</h1>
+</header>
+
+<main>
+
+<div class="section">
+<h2>✨ Para ti</h2>
+<p>A veces la vida me regaló algo que no sabía que necesitaba: A ti. Gracias por ser hogar, risa y calma.</p>
+</div>
+
+<div class="section">
+<h2>🎀 Gracias por existir</h2>
+<p>Por quedarte, por escuchar, por entenderme incluso cuando no hablo. Eres un regalo que cuido con el corazón y deseo con el alma que siempre este</p>
+</div>
+
+<div class="section">
+<h2>📸 Nuestros recuerdos</h2>
+<div class="gallery">
+  <div class="polaroid" style="--rot:-5deg"><img src="imagenes/WhatsApp Image 2026-01-08 at 5.44.19 PM (1).jpeg"><p>Siempre tú</p></div>
+  <div class="polaroid" style="--rot:4deg"><img src="imagenes/WhatsApp Image 2026-01-08 at 5.44.19 PM (2).jpeg"><p>Risas</p></div>
+  <div class="polaroid" style="--rot:-3deg"><img src="imagenes/WhatsApp Image 2026-01-08 at 5.59.53 PM.jpeg"><p>Momentos</p></div>
+  <div class="polaroid" style="--rot:6deg"><img src="imagenes/WhatsApp Image 2026-01-08 at 5.44.19 PM.jpeg"><p>Nosotras</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2>💌 Promesa</h2>
+<p>Siempre voy a estar para ti, como tú has estado para mí. En lo bonito y en lo difícil.</p>
+</div>
+
+<div class="section music">
+<h2>🎵 Recuerdas la canción</h2>
+<iframe src="https://open.spotify.com/embed/track/7l1qvxWjxcKpB9PCtBuTbU?autoplay=1"
+allow="autoplay; encrypted-media"></iframe>
+</div>
+
+</main>
+
+<footer>
+Hecho con amor para ti 💜✨
+</footer>
+
+<script>
+const emojis = ['💜','🌸','✨','💐','🎀'];
+const cont = document.getElementById('particles');
+
+for(let i=0;i<35;i++){
+  let e = document.createElement('div');
+  e.className = 'particle';
+  e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left = Math.random()*100+'vw';
+  e.style.animationDuration = (10+Math.random()*10)+'s';
+  e.style.fontSize = (16+Math.random()*18)+'px';
+  cont.appendChild(e);
+}
+</script>
+
+</body>
+</html>
